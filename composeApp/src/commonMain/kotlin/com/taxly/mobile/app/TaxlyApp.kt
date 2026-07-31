@@ -20,16 +20,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.taxly.mobile.app.ui.components.DeductionOptimizationCard
 import com.taxly.mobile.app.ui.components.HeroVerdictCard
 import com.taxly.mobile.app.ui.components.SalaryPresetsRow
 import com.taxly.mobile.app.ui.components.TabbedFormSection
 import com.taxly.mobile.app.ui.components.UnsupportedIncomeCard
 import com.taxly.mobile.app.ui.theme.IndigoPrimary
+import com.taxly.mobile.app.ui.theme.Neutral400
+import com.taxly.mobile.app.ui.theme.Spacing
 import com.taxly.mobile.app.ui.theme.TaxlyTheme
 import com.taxly.mobile.tax.Fy2026_27Rules
 import com.taxly.mobile.tax.TaxCalculationOutcome
@@ -53,10 +52,9 @@ fun TaxlyApp(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+                    .padding(Spacing.lg),
+                verticalArrangement = Arrangement.spacedBy(Spacing.lg),
             ) {
-                // Header
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -66,48 +64,42 @@ fun TaxlyApp(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 text = "Taxly",
-                                style = MaterialTheme.typography.headlineLarge.copy(
-                                    fontWeight = FontWeight.Black,
-                                    color = IndigoPrimary,
-                                ),
+                                style = MaterialTheme.typography.headlineLarge,
+                                color = IndigoPrimary,
                             )
                             Spacer(modifier = Modifier.padding(horizontal = 4.dp))
                             Text(
-                                text = "🇮🇳 FY 2026-27",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = Color.Gray,
+                                text = "FY 2026-27",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Neutral400,
                             )
                         }
                         Text(
-                            text = "Smart & Offline Salary Tax Planner",
-                            style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray),
+                            text = "Smart & offline salary tax planner",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
 
-                // Hero Verdict Banner / Outcome
                 when (outcome) {
                     is TaxCalculationOutcome.Calculated -> HeroVerdictCard(verdict = outcome.verdict)
                     is TaxCalculationOutcome.UnsupportedIncome -> UnsupportedIncomeCard(sources = outcome.sources)
                 }
 
-                // Quick 1-Tap Presets
                 SalaryPresetsRow(
                     currentSalary = state.taxableSalaryInput,
                     onSelectPreset = { presetState -> state = presetState },
                 )
 
-                // Smart Tax Optimization Tip
                 DeductionOptimizationCard(state = state)
 
-                // Interactive Tabbed Form (Salary, Rent, Deductions, Profile)
                 TabbedFormSection(
                     state = state,
                     onStateChange = { newState -> state = newState },
                 )
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(Spacing.xl))
             }
         }
     }

@@ -71,11 +71,11 @@ data class TaxInputState(
     }
 }
 
-enum class FormTab(val title: String, val icon: String) {
-    SALARY("Salary", "💰"),
-    RENT("Rent & HRA", "🏠"),
-    DEDUCTIONS("Investments", "🛡️"),
-    PROFILE("Profile", "⚙️"),
+enum class FormTab(val title: String) {
+    SALARY("Salary"),
+    RENT("Rent & HRA"),
+    DEDUCTIONS("Investments"),
+    PROFILE("Profile"),
 }
 
 fun String.toLongOrZero(): Long = this.filter { it.isDigit() }.toLongOrNull() ?: 0L

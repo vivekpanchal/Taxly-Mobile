@@ -1,8 +1,10 @@
 package com.taxly.mobile.app.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -10,18 +12,18 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.taxly.mobile.app.TaxInputState
 import com.taxly.mobile.app.toLongOrZero
 import com.taxly.mobile.app.ui.theme.AmberBg
+import com.taxly.mobile.app.ui.theme.AmberText
 import com.taxly.mobile.app.ui.theme.AmberTip
+import com.taxly.mobile.app.ui.theme.CardCorner
+import com.taxly.mobile.app.ui.theme.Spacing
 import com.taxly.mobile.app.ui.theme.TaxlyTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -37,43 +39,41 @@ fun DeductionOptimizationCard(
 
     if (nps < 50_000L) {
         val remainingNps = 50_000L - nps
-        tips.add("Investing ₹${remainingNps} in NPS under Sec 80CCD(1B) could save you up to ₹${(remainingNps * 0.312).toLong()} extra in tax under the Old Regime!")
+        tips.add("Investing ₹$remainingNps in NPS under Sec 80CCD(1B) could save you up to ₹${(remainingNps * 0.312).toLong()} extra in tax under the Old Regime.")
     }
 
     if (sec80c < 150_000L) {
         val remaining80c = 150_000L - sec80c
-        tips.add("You have ₹${remaining80c} remaining in your Sec 80C limit (PPF, ELSS, EPF).")
+        tips.add("You have ₹$remaining80c remaining in your Sec 80C limit (PPF, ELSS, EPF).")
     }
 
     if (tips.isEmpty()) return
 
     ElevatedCard(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
+        shape = RoundedCornerShape(CardCorner),
         colors = CardDefaults.elevatedCardColors(containerColor = AmberBg),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
     ) {
-        Row(
-            modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.Top,
-        ) {
-            Text("💡", fontSize = 20.sp)
-            Spacer(modifier = Modifier.width(10.dp))
-            Column {
+        Row(modifier = Modifier.fillMaxWidth()) {
+            Spacer(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .width(4.dp)
+                    .background(AmberTip),
+            )
+            Column(modifier = Modifier.padding(Spacing.md)) {
                 Text(
                     text = "TAX SAVING TIP",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF92400E),
-                    letterSpacing = 1.sp,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = AmberText,
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(Spacing.xs))
                 tips.forEach { tip ->
                     Text(
-                        text = "• $tip",
-                        fontSize = 12.sp,
-                        color = Color(0xFF78350F),
-                        lineHeight = 16.sp,
+                        text = tip,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AmberText,
                     )
                 }
             }

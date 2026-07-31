@@ -34,13 +34,16 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.taxly.mobile.app.formatInr
-import com.taxly.mobile.app.ui.theme.EmeraldBg
+import com.taxly.mobile.app.ui.theme.CardCorner
 import com.taxly.mobile.app.ui.theme.EmeraldSavings
 import com.taxly.mobile.app.ui.theme.IndigoDark
 import com.taxly.mobile.app.ui.theme.IndigoPrimary
+import com.taxly.mobile.app.ui.theme.Neutral200
+import com.taxly.mobile.app.ui.theme.Neutral400
+import com.taxly.mobile.app.ui.theme.Neutral600
 import com.taxly.mobile.app.ui.theme.RoseOldRegime
+import com.taxly.mobile.app.ui.theme.Spacing
 import com.taxly.mobile.app.ui.theme.TaxlyTheme
 import com.taxly.mobile.tax.AnnualTaxProfile
 import com.taxly.mobile.tax.Fy2026_27Rules
@@ -56,7 +59,6 @@ fun HeroVerdictCard(
     modifier: Modifier = Modifier,
 ) {
     var showBreakdown by remember { mutableStateOf(false) }
-    val isNewRecommended = verdict.recommendedRegime == TaxRegime.NEW
     val isSame = verdict.annualSavings == 0L
 
     val maxTax = maxOf(verdict.oldRegime.taxPayable, verdict.newRegime.taxPayable, 1L).toFloat()
@@ -68,24 +70,23 @@ fun HeroVerdictCard(
 
     ElevatedCard(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
-        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 6.dp),
+        shape = RoundedCornerShape(CardCorner),
+        colors = CardDefaults.elevatedCardColors(containerColor = MaterialTheme.colorScheme.surface),
+        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
     ) {
-        Column(modifier = Modifier.padding(18.dp)) {
-            // Hero Savings Banner
+        Column(modifier = Modifier.padding(Spacing.lg)) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(CardCorner - 4.dp))
                     .background(
                         brush = if (isSame) {
-                            Brush.horizontalGradient(listOf(Color(0xFF6B7280), Color(0xFF4B5563)))
+                            Brush.horizontalGradient(listOf(Neutral600, Color(0xFF334155)))
                         } else {
                             Brush.horizontalGradient(listOf(IndigoPrimary, IndigoDark))
                         },
                     )
-                    .padding(16.dp),
+                    .padding(Spacing.lg),
             ) {
                 Column {
                     Row(
@@ -94,45 +95,42 @@ fun HeroVerdictCard(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = if (isSame) "BOTH REGIMES ARE EQUAL" else "🏆 RECOMMENDED REGIME",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White.copy(alpha = 0.8f),
-                            letterSpacing = 1.sp,
+                            text = if (isSame) "BOTH REGIMES ARE EQUAL" else "RECOMMENDED REGIME",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color.White.copy(alpha = 0.75f),
                         )
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(20.dp))
-                                .background(Color.White.copy(alpha = 0.2f))
-                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                                .background(Color.White.copy(alpha = 0.16f))
+                                .padding(horizontal = Spacing.sm, vertical = Spacing.xs),
                         ) {
                             Text(
                                 text = verdict.recommendedRegime.name + " REGIME",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                style = MaterialTheme.typography.labelSmall,
                                 color = Color.White,
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(Spacing.sm))
 
                     if (!isSame) {
                         Text(
                             text = "Save ${formatInr(verdict.annualSavings)}",
-                            fontSize = 28.sp,
-                            fontWeight = FontWeight.Black,
-                            color = EmeraldSavings,
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color.White,
                         )
                         Text(
                             text = "per year by switching to ${verdict.recommendedRegime.name} Regime",
-                            fontSize = 13.sp,
-                            color = Color.White.copy(alpha = 0.9f),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.White.copy(alpha = 0.85f),
                         )
                     } else {
                         Text(
                             text = "Tax Payable: ${formatInr(verdict.newRegime.taxPayable)}",
-                            fontSize = 24.sp,
+                            style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold,
                             color = Color.White,
                         )
@@ -140,19 +138,15 @@ fun HeroVerdictCard(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(Spacing.xl))
 
-            // Regime Battle Section
             Text(
-                text = "⚔️ REGIME BATTLE",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.Gray,
-                letterSpacing = 1.sp,
+                text = "REGIME COMPARISON",
+                style = MaterialTheme.typography.labelSmall,
+                color = Neutral400,
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(Spacing.md))
 
-            // Old Regime Bar
             RegimeBarRow(
                 label = "Old Regime",
                 amount = verdict.oldRegime.taxPayable,
@@ -161,9 +155,8 @@ fun HeroVerdictCard(
                 isRecommended = verdict.recommendedRegime == TaxRegime.OLD,
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(Spacing.sm))
 
-            // New Regime Bar
             RegimeBarRow(
                 label = "New Regime",
                 amount = verdict.newRegime.taxPayable,
@@ -172,16 +165,15 @@ fun HeroVerdictCard(
                 isRecommended = verdict.recommendedRegime == TaxRegime.NEW,
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(Spacing.md))
 
-            // Toggle Breakdown Button
             TextButton(
                 onClick = { showBreakdown = !showBreakdown },
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             ) {
                 Text(
-                    text = if (showBreakdown) "Hide Line-by-Line Breakdown ▲" else "View Line-by-Line Breakdown ▼",
-                    fontWeight = FontWeight.Bold,
+                    text = if (showBreakdown) "Hide breakdown" else "View line-by-line breakdown",
+                    style = MaterialTheme.typography.labelLarge,
                 )
             }
 
@@ -190,15 +182,14 @@ fun HeroVerdictCard(
                 enter = expandVertically(),
                 exit = shrinkVertically(),
             ) {
-                Column(modifier = Modifier.padding(top = 12.dp)) {
-                    HorizontalDivider()
-                    Spacer(modifier = Modifier.height(12.dp))
+                Column(modifier = Modifier.padding(top = Spacing.sm)) {
+                    HorizontalDivider(color = Neutral200)
+                    Spacer(modifier = Modifier.height(Spacing.md))
                     Text(
-                        text = "Detailed Calculation Breakdown",
+                        text = "Detailed calculation breakdown",
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(Spacing.sm))
 
                     BreakdownRow("Taxable Income", verdict.oldRegime.taxableIncome, verdict.newRegime.taxableIncome)
                     BreakdownRow("Standard Deduction", verdict.oldRegime.appliedDeductions.standardDeduction, verdict.newRegime.appliedDeductions.standardDeduction)
@@ -212,7 +203,7 @@ fun HeroVerdictCard(
                     BreakdownRow("Sec 87A Rebate", verdict.oldRegime.rebate, verdict.newRegime.rebate)
                     BreakdownRow("Surcharge", verdict.oldRegime.surcharge, verdict.newRegime.surcharge)
                     BreakdownRow("Cess (4%)", verdict.oldRegime.cess, verdict.newRegime.cess)
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                    HorizontalDivider(modifier = Modifier.padding(vertical = Spacing.xs), color = Neutral200)
                     BreakdownRow("Total Tax Payable", verdict.oldRegime.taxPayable, verdict.newRegime.taxPayable, isBold = true)
                 }
             }
@@ -237,30 +228,34 @@ private fun RegimeBarRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = label,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
                 )
                 if (isRecommended) {
-                    Spacer(modifier = Modifier.padding(horizontal = 4.dp))
-                    Text(" (Best)", fontSize = 12.sp, color = EmeraldSavings, fontWeight = FontWeight.Bold)
+                    Spacer(modifier = Modifier.padding(horizontal = Spacing.xs))
+                    Text(
+                        text = "Best",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = EmeraldSavings,
+                    )
                 }
             }
             Text(
                 text = formatInr(amount),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = if (isRecommended) EmeraldSavings else Color.DarkGray,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = if (isRecommended) EmeraldSavings else Neutral600,
             )
         }
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(Spacing.xs))
         LinearProgressIndicator(
             progress = { ratio },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(10.dp)
-                .clip(RoundedCornerShape(5.dp)),
+                .height(8.dp)
+                .clip(RoundedCornerShape(4.dp)),
             color = barColor,
-            trackColor = Color(0xFFE5E7EB),
+            trackColor = Neutral200,
         )
     }
 }

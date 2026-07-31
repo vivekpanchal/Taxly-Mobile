@@ -9,15 +9,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.taxly.mobile.app.TaxInputState
 import com.taxly.mobile.app.ui.theme.IndigoPrimary
+import com.taxly.mobile.app.ui.theme.Neutral400
+import com.taxly.mobile.app.ui.theme.Spacing
 import com.taxly.mobile.app.ui.theme.TaxlyTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -29,24 +30,22 @@ fun SalaryPresetsRow(
     modifier: Modifier = Modifier,
 ) {
     val presets = listOf(
-        600_000L to "₹6 Lakhs",
-        1_200_000L to "₹12 Lakhs",
-        1_800_000L to "₹18 Lakhs",
-        2_500_000L to "₹25 Lakhs",
-        5_000_000L to "₹50 Lakhs",
+        600_000L to "₹6L",
+        1_200_000L to "₹12L",
+        1_800_000L to "₹18L",
+        2_500_000L to "₹25L",
+        5_000_000L to "₹50L",
     )
 
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
-            text = "⚡ QUICK PRESETS",
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            color = Color.Gray,
-            letterSpacing = 1.sp,
+            text = "QUICK PRESETS",
+            style = MaterialTheme.typography.labelSmall,
+            color = Neutral400,
         )
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(Spacing.sm))
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
             presets.forEach { (salary, label) ->
                 val isSelected = currentSalary == salary.toString()
@@ -56,8 +55,8 @@ fun SalaryPresetsRow(
                     label = {
                         Text(
                             text = label,
-                            fontSize = 12.sp,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                         )
                     },
                     colors = FilterChipDefaults.filterChipColors(
